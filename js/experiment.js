@@ -253,7 +253,7 @@
           <li>Partisipasi sukarela. Anda boleh berhenti kapan saja dengan menutup halaman.</li>
         </ul>
         <details><summary>Syarat peserta &amp; kontak</summary>
-          <p>Berusia 18 tahun ke atas dan dapat membaca bahasa Indonesia.</p>
+          <p>Berusia 18–40 tahun dan dapat membaca bahasa Indonesia.</p>
           <p class="small muted">Pertanyaan tentang penelitian: ${CFG.RESEARCHER_CONTACT}</p>
         </details>
         <p><b>Apakah Anda bersedia ikut serta?</b></p>
@@ -390,6 +390,9 @@
         <fieldset class="field"><legend>Jenis kelamin</legend>
           <div class="opts">${pill("jenis_kelamin", "laki-laki", "Laki-laki", true)}${pill("jenis_kelamin", "perempuan", "Perempuan")}</div>
         </fieldset>
+        <fieldset class="field"><legend>Bidang pendidikan atau pekerjaan Anda <span class="hint">pilih yang paling dekat</span></legend>
+          <div class="opts">${pill("bidang", "stem", "Sains, teknik, matematika, atau komputer (STEM)", true)}${pill("bidang", "non-stem", "Bidang lain (sosial, bahasa, seni, kesehatan, dll.)")}</div>
+        </fieldset>
         <fieldset class="field"><legend>Seberapa sering Anda bermain video game? <span class="hint">rata-rata per minggu</span></legend>
           <div class="opts">${pill("video_game", "tidak pernah", "Tidak pernah", true)}${pill("video_game", "<1 jam", "Kurang dari 1 jam")}${pill("video_game", "1-5 jam", "1–5 jam")}${pill("video_game", ">5 jam", "Lebih dari 5 jam")}</div>
         </fieldset>
@@ -409,6 +412,7 @@
       jsPsych.data.addProperties({
         age: Number(r.usia),
         gender: r.jenis_kelamin,
+        field: r.bidang,
         video_game: r.video_game,
         distracted: r.gangguan,
       });
@@ -485,7 +489,7 @@
         <p class="eyebrow">${USE_PIPE ? "Data tersimpan ✓" : "Mode uji: data diunduh ke perangkat ini"}</p>
         <h1>Terima kasih!</h1>
         <p>Ketepatan Anda: <b>${isNaN(acc) ? "-" : acc + "%"}</b> dari ${t.count()} soal.</p>
-        <p>Tugas tadi disebut <i>mental rotation task</i> (Shepard &amp; Metzler, 1971). Makin besar sudut putaran antara dua bentuk, biasanya makin lama orang menjawab, karena kita &ldquo;memutar&rdquo; bentuk itu di dalam pikiran. Penelitian ini ingin melihat apakah kecepatan dan ketepatan rotasi mental berbeda antara laki-laki dan perempuan serta antarkelompok usia, dan apakah pengalaman bermain video game ikut berperan.</p>
+        <p>Tugas tadi disebut <i>mental rotation task</i> (Shepard &amp; Metzler, 1971). Makin besar sudut putaran antara dua bentuk, biasanya makin lama orang menjawab, karena kita &ldquo;memutar&rdquo; bentuk itu di dalam pikiran. Penelitian ini ingin melihat apakah kecepatan dan ketepatan rotasi mental berbeda antara laki-laki dan perempuan, dan apakah pengalaman bermain video game ikut berperan.</p>
         <p class="muted small">Hasil satu orang tidak mengukur kecerdasan dan bisa berubah dengan latihan. Perbedaan antarkelompok, jika ada, hanya terlihat pada rata-rata dan tidak berlaku untuk setiap individu.</p>
         <p class="muted small">Mohon tidak menceritakan tujuan penelitian ini kepada calon peserta lain. Pertanyaan: ${CFG.RESEARCHER_CONTACT}</p>
         <div class="actions"><button class="jspsych-btn" id="share">Bagikan ke teman</button></div>
