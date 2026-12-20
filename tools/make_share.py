@@ -97,7 +97,7 @@ sub = ImageFont.truetype(FONT, 30 * SS)
 d.text((70 * SS, 215 * SS), "Dua bentuk ini sama", font=sub, fill=MUTED)
 d.text((70 * SS, 257 * SS), "atau cerminan?", font=sub, fill=MUTED)
 d.text((70 * SS, 330 * SS), "Putar bentuknya di kepalamu.", font=ImageFont.truetype(FONT, 26 * SS), fill=SUBTLE)
-d.text((70 * SS, 450 * SS), "±8 menit  •  Anonim  •  HP atau laptop", font=ImageFont.truetype(FONT_B, 30 * SS), fill=(168, 168, 168))
+d.text((70 * SS, 450 * SS), "±10 menit  •  Anonim  •  HP atau laptop", font=ImageFont.truetype(FONT_B, 30 * SS), fill=(168, 168, 168))
 d.text((70 * SS, 520 * SS), "Eksperimen psikologi mahasiswa", font=ImageFont.truetype(FONT, 22 * SS), fill=SUBTLE)
 
 img.resize((1200, 630), Image.LANCZOS).save(ROOT / "assets" / "share.png", optimize=True)

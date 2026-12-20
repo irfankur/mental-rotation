@@ -224,7 +224,7 @@
         <h1>Tes Bentuk 3D</h1>
         <p class="muted">Anda akan melihat dua bentuk tiga dimensi. Tugas Anda: tentukan apakah keduanya <b>bentuk yang sama</b> (hanya diputar) atau <b>bentuk cerminan</b>.</p>
         <div class="facts">
-          <div class="fact"><b>&plusmn;8 menit</b><span>${N_PRACTICE} soal latihan + ${N_FULL} soal utama</span></div>
+          <div class="fact"><b>&plusmn;10 menit</b><span>${N_PRACTICE} soal latihan + ${N_FULL} soal utama</span></div>
           <div class="fact"><b>Anonim</b><span>tanpa nama, email, atau nomor HP</span></div>
           <div class="fact"><b>Semua perangkat</b><span>HP, tablet, laptop, atau PC</span></div>
         </div>
@@ -243,24 +243,60 @@
   const consent = {
     type: jsPsychHtmlButtonResponse,
     stimulus: shell(`
-      <div class="card">
+      <div class="card consent">
         <p class="eyebrow">Langkah 1</p>
-        <h2>Persetujuan ikut serta</h2>
-        <p>Penelitian ini dilakukan oleh <b>${CFG.RESEARCHER_NAME}</b> (${CFG.INSTITUTION}) untuk mempelajari <b>cara orang membandingkan bentuk tiga dimensi</b>.</p>
+        <h2>Lembar persetujuan (<i>informed consent</i>)</h2>
+        <p>Anda diundang mengikuti penelitian <b>"Tes Bentuk 3D"</b> yang dilakukan oleh <b>${CFG.RESEARCHER_NAME}</b>, mahasiswa ${CFG.INSTITUTION}, untuk tugas mata kuliah Psikologi Eksperimen. Mohon baca informasi berikut sebelum memutuskan.</p>
+
+        <h3>Tujuan</h3>
+        <p>Penelitian ini mempelajari <b>cara orang membandingkan bentuk tiga dimensi</b>. Sebagian tujuan penelitian baru dijelaskan secara lengkap di akhir tugas, agar tidak memengaruhi cara Anda mengerjakan.</p>
+
+        <h3>Apa yang akan Anda lakukan</h3>
         <ul class="clean">
-          <li>Anda akan mengerjakan ${N_PRACTICE} soal latihan dan ${N_FULL} soal utama, lalu menjawab beberapa pertanyaan singkat tentang diri Anda.</li>
-          <li>Data bersifat <b>anonim</b> dan hanya dilaporkan secara kelompok untuk keperluan ilmiah.</li>
-          <li>Partisipasi sukarela. Anda boleh berhenti kapan saja dengan menutup halaman.</li>
+          <li>Mengerjakan ${N_PRACTICE} soal latihan dan ${N_FULL} soal utama: menentukan apakah dua bentuk itu <b>sama</b> (hanya diputar) atau <b>cerminan</b>.</li>
+          <li>Menjawab beberapa pertanyaan singkat: usia, jenis kelamin, bidang pendidikan atau pekerjaan, pengalaman bermain video game, dan ada tidaknya gangguan selama tugas.</li>
+          <li>Waktu yang dibutuhkan sekitar <b>10 menit</b>, dikerjakan sekali duduk di HP atau laptop Anda sendiri.</li>
         </ul>
-        <details><summary>Syarat peserta &amp; kontak</summary>
-          <p>Berusia 18–40 tahun dan dapat membaca bahasa Indonesia.</p>
-          <p class="small muted">Pertanyaan tentang penelitian: ${CFG.RESEARCHER_CONTACT}</p>
-        </details>
-        <p><b>Apakah Anda bersedia ikut serta?</b></p>
+
+        <h3>Risiko dan manfaat</h3>
+        <p>Tidak ada risiko yang berarti selain kemungkinan mata sedikit lelah. Tidak ada imbalan, tetapi di akhir tugas Anda akan melihat ketepatan Anda dan penjelasan singkat tentang rotasi mental.</p>
+
+        <h3>Kerahasiaan data</h3>
+        <ul class="clean">
+          <li>Peneliti <b>tidak</b> meminta nama, email, atau nomor HP. Data Anda hanya diberi kode acak.</li>
+          <li>Selain jawaban Anda, program mencatat waktu menjawab, jenis perangkat, ukuran layar, dan jenis peramban (browser), tanpa alamat IP atau lokasi.</li>
+          <li>Data disimpan di Google Drive peneliti, hanya dibuka oleh peneliti, dipakai untuk keperluan ilmiah, dan dilaporkan secara kelompok, bukan per orang.</li>
+        </ul>
+
+        <h3>Hak Anda</h3>
+        <ul class="clean">
+          <li>Keikutsertaan bersifat <b>sukarela</b>. Anda boleh menolak atau berhenti kapan saja dengan menutup halaman, tanpa konsekuensi apa pun.</li>
+          <li>Data dari tugas yang tidak selesai tidak dianalisis.</li>
+          <li>Pertanyaan tentang penelitian dapat diajukan ke ${CFG.RESEARCHER_CONTACT}.</li>
+        </ul>
+
+        <h3>Pernyataan</h3>
+        <label class="opt check"><input type="checkbox" class="consent-check"><span>Saya berusia <b>18–40 tahun</b> dan dapat membaca bahasa Indonesia.</span></label>
+        <label class="opt check"><input type="checkbox" class="consent-check"><span>Saya sudah membaca dan memahami informasi di atas.</span></label>
+        <label class="opt check"><input type="checkbox" class="consent-check"><span>Saya ikut serta secara <b>sukarela</b> dan tahu bahwa saya boleh berhenti kapan saja.</span></label>
+        <p class="small muted" id="consent-hint">Centang ketiga pernyataan untuk melanjutkan.</p>
       </div>`),
-    choices: ["Tidak", "Ya, saya setuju"],
+    choices: ["Tidak bersedia", "Ya, saya setuju ikut serta"],
     button_html: primaryLast,
     data: { task: "consent" },
+    on_load: () => {
+      const checks = Array.from(document.querySelectorAll(".consent-check"));
+      const btns = document.querySelectorAll("#jspsych-html-button-response-btngroup button");
+      const yes = btns[btns.length - 1];
+      const hint = document.getElementById("consent-hint");
+      const update = () => {
+        const ok = checks.every((c) => c.checked);
+        yes.disabled = !ok;
+        hint.style.visibility = ok ? "hidden" : "visible";
+      };
+      checks.forEach((c) => c.addEventListener("change", update));
+      update();
+    },
     on_finish: (data) => {
       data.consent = data.response === 1;
       if (!data.consent) {
@@ -502,7 +538,7 @@
     on_load: () => {
       const msg = document.getElementById("share-msg");
       document.getElementById("share").onclick = async () => {
-        const text = "Ikut eksperimen psikologi singkat (±8 menit): dua bentuk 3D ini sama atau cerminan?";
+        const text = "Ikut eksperimen psikologi singkat (±10 menit): dua bentuk 3D ini sama atau cerminan?";
         try {
           if (navigator.share) {
             await navigator.share({ title: "Tes Bentuk 3D", text: text, url: studyUrl });

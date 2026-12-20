@@ -68,17 +68,17 @@ Live link: **`https://irfankur.github.io/mental-rotation/`**
 
 Caption template (Bahasa Indonesia):
 
-> 🧊 **Bantu penelitian psikologi, cuma ±8 menit!**
+> 🧊 **Bantu penelitian psikologi, cuma ±10 menit!**
 > Kamu akan melihat dua bentuk 3D. Sama atau cerminan? Putar bentuknya di kepalamu dan jawab secepat mungkin. 🧠
 > ✅ Anonim, tanpa nama/nomor HP
 > ✅ Bisa di HP atau laptop
-> ✅ Usia 18+, **semua usia dan jenis kelamin** sangat dibutuhkan
+> ✅ Untuk usia **18–40 tahun**
 > 👉 [link]
 > Terima kasih banyak & boleh bantu share ya 🙏
 
 Don't mention gender or sex differences in the caption. Telling people that one gender "should" do better can change how they perform (stereotype threat).
 
-For an age comparison, deliberately recruit older adults too (e.g. 40+): parents, relatives, lecturers. A social-media link alone mostly reaches 18–25-year-olds.
+Eligible participants are 18–40 years old (early adulthood); data from anyone older is excluded in the analysis.
 
 ## 4. Data
 
