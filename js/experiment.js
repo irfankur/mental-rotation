@@ -208,8 +208,8 @@
       countdown("Latihan dimulai"),
       ...practiceItems().map((t) => mrTrial(t.shape, t.angle, t.mirror, { task: "practice" }, true)),
     ],
-    on_timeline_start: () => practiceRuns++,
     loop_function: (data) => {
+      practiceRuns++; // counted here: on_timeline_start fires only once, not on every repeat
       const correct = data.filter({ task: "practice" }).select("correct").values.filter(Boolean).length;
       return correct < CFG.PRACTICE_PASS_CORRECT && practiceRuns < 2;
     },
